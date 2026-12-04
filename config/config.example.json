@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "roles": [
+    {"role":"Personal","directory":"Sample A","display":"Example Blue","account":"reader@example.invalid"},
+    {"role":"Work","directory":"Sample B","display":"Example Green","account":"editor@example.invalid"}
+  ]
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env*
+*.zip
+local/
+config/*
+!config/config.example.json
+*.proof.json
+accounts.json
+config.json
+*.log

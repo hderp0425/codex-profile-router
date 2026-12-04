@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Profile routing acceptance form</title>
+<h1>Profile routing acceptance form</h1>
+<p>Use synthetic role labels A and B only. Each browser profile keeps its own receipts for this origin.</p>
+<label>Expected test role <select id="role"><option>A</option><option>B</option></select></label>
+<button id="seed">Set this profile's test role</button>
+<form><label>Unique receipt code <input id="code" pattern="[A-Za-z0-9-]{4,64}" required></label>
+<button>Submit test receipt</button></form>
+<button id="audit">Read this profile's receipts</button><pre id="result" aria-live="polite"></pre>
+<script>
+const role = document.querySelector('#role');
+const code = document.querySelector('#code');
+const result = document.querySelector('#result');
+const key = 'router-demo-v1';
+function read() { return JSON.parse(localStorage.getItem(key) || 'null'); }
+function save(value) { localStorage.setItem(key, JSON.stringify(value)); }
+document.querySelector('#seed').onclick = () => {
+  if (read()) { result.textContent = 'Already seeded'; return; }
+  save({role: role.value, receipts: []});
+  result.textContent = 'Seeded ' + role.value;
+};
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault();
+  const state = read();
+  if (!state || state.role !== role.value || state.receipts.includes(code.value)) {
+    result.textContent = 'STOP. No receipt written.'; return;
+  }
+  state.receipts.push(code.value);
+  save(state);
+  result.textContent = state.role + ' saved ' + code.value;
+};
+document.querySelector('#audit').onclick = () => { result.textContent = JSON.stringify(read()); };
+</script></html>

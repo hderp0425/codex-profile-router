@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-04",
+  "candidate": "0.1.0-rc.2",
+  "historical_mac": {
+    "macos": "27.2.1", "architecture": "arm64", "chrome": "158.0.8127.108",
+    "codex_desktop": "26.1120.50957", "extension": "1.26.1130.10935",
+    "single_A": 30, "single_B": 30, "alternating": 50,
+    "unique_codes": 110, "readback_A": 55, "readback_B": 55, "foreign_receipts": 0,
+    "google_service_controls_matched": 6, "full_cold_restart_matrix": "unverified"
+  },
+  "candidate_checks": {
+    "macos_python": "3.13.5", "offline_tests_passed": 20,
+    "marker_regression_tests_passed": 5, "receipt_export": "unordered random aliases and readback memberships",
+    "chrome_connections_observed": 2, "distinct_selectors_observed": 2,
+    "macos_write_restricted_app_server": "blocked at initialization",
+    "discovery_probe_candidate": "0.1.0-rc.1",
+    "guest": "Alpine Linux 3.24 arm64", "guest_cli": "0.172.0",
+    "guest_host_mounts": 0, "discovery_network": "disabled",
+    "global_discovery_before_thread": "passed", "global_discovery_after_thread": "passed",
+    "fresh_ephemeral_thread": "passed", "model_turns_in_clean_probe": 0,
+    "new_candidate_native_writes": "not run", "clean_mac_google_end_to_end": "unverified"
+  }
+}

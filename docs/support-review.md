@@ -1,0 +1,15 @@
+# Interface and redistribution review
+
+Review date: 2026-12-04. Evidence is scoped to the installed desktop build and the documentation exposed to this session.
+
+| Surface | Evidence | Release decision |
+|---|---|---|
+| Codex skills | Vendor documentation covers discovery in user or project skill directories, instructions and optional helper scripts | Install only the original Skill files. An active skill cannot add capabilities or raise permissions. [Skills guide](https://learn.chatgpt.com/docs/build-skills) |
+| Chrome extension | Vendor documents connection through the user's own browser and extension | User installs via the official flow, once per intended profile. No manifest edits, host installation or replacement extension. [Extension guide](https://learn.chatgpt.com/docs/chrome-extension) |
+| Unified Computer Use | On the reviewed build the tool itself declared extension discovery, a profile name, an extension instance selector, selected browser ID and scoped tab APIs. This review counted two Chrome connections and two different selectors without listing any tabs. | Use only operations declared and permitted in the current session. No SDK stability or public compatibility guarantee. [Browser overview](https://learn.chatgpt.com/docs/browser) |
+| Traditional Browser/Chrome skill | Installed control-chrome instructions for an explicit Chrome choice select the family and restrict discovery/opaque IDs in that flow | Unsupported for this workflow when it governs the task. A method present in a type definition alone cannot waive the governing instructions. No legacy or debug route. |
+| Management capability | The reviewed native runtime limits it to user-requested browser organization | Include organizing the verification tab in the user request. Otherwise stop if a bounded permitted query is unavailable. |
+| Chrome profiles | Chrome exposes Profile Path; Chromium documents the directory layout | User supplies the two basenames. The launcher uses Chrome's profile-directory switch with an argument array. Command-line behavior needs local testing on each supported build. [Chromium directory reference](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/user_data_dir.md) |
+| Public feedback | Reliability report, explicit selection request and an earlier discussion describe different builds and ambiguous targeting | Reproduction context, without treating a comment as a product contract. [Reliability report](https://github.com/openai/codex/issues/31540) · [Feature request](https://github.com/openai/codex/issues/40470) · [Discussion](https://github.com/openai/codex/discussions/24258) |
+
+No vendor skill text, browser client modules, extension files, native messaging manifests, packaged declarations, executable code from upstream, screenshots, or private prototype files are distributed. The code invokes system-installed programs by their normal entry points. The public Skill describes the observed method names in original prose; it is an unofficial community workflow. The maintainer approves publication separately from the MIT licensing decision.
